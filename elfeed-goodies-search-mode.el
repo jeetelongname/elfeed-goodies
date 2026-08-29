@@ -124,7 +124,12 @@ DB-TIME as a Lisp timestamp."
 (defun elfeed-goodies/search-header-draw ()
   "Return the string to be used as the Elfeed Search header."
   (if (zerop (elfeed-db-last-update))
-      (elfeed-search--intro-header)
+      ;; Elfeed 4 folded the introductory empty-database header into its
+      ;; regular header function.  Retain the old call as a fallback because
+      ;; elfeed-goodies still supports Elfeed 2 and 3.
+      (if (fboundp 'elfeed-search--header)
+          (elfeed-search--header)
+        (elfeed-search--intro-header))
     (let* ((separator-left (intern (format "powerline-%s-%s"
                                            elfeed-goodies/powerline-default-separator
                                            (car powerline-default-separator-dir))))

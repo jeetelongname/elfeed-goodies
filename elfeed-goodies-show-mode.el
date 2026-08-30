@@ -84,7 +84,10 @@ Show (empty) if there is no content."
          (content (elfeed-deref (elfeed-entry-content elfeed-show-entry)))
          (type (elfeed-entry-content-type elfeed-show-entry))
          (feed (elfeed-entry-feed elfeed-show-entry))
-         (base (and feed (elfeed-compute-base (elfeed-feed-url feed)))))
+         (base (and feed
+                    (elfeed-compute-base
+                     (or (elfeed-meta elfeed-show-entry :base-url)
+                         (elfeed-feed-url feed))))))
     (erase-buffer)
     (insert "\n")
     (if content
